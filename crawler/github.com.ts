@@ -74,11 +74,12 @@ async function init(repoInput: string, initialPath?: string) {
   // --filter=blob:none: blobless clone (saves space)
   console.log(`Initializing ${info.user}/${info.repo}...`);
   fs.mkdirSync(path.dirname(repoDir), { recursive: true });
-  runGit(["clone", "--depth", "1", "--no-checkout", "--filter=blob:none", repoUrl, repoDir]);
+  runGit(["clone", "--depth", "1", "--no-checkout", "--filter=blob:none", "--cone", repoUrl, repoDir]);
 
   // 2. Sparse-checkout init
-  // Removing --cone to allow for more precise path matching (only the specified directory)
+  // We use --no-cone (or just init and then disable it) to ensure root files are not included.
   runGit(["sparse-checkout", "init"], repoDir);
+  runGit(["config", "core.sparseCheckoutCone", "false"], repoDir);
 
   // 3. Set path
   runGit(["sparse-checkout", "set", targetPath], repoDir);
