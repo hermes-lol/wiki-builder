@@ -26,7 +26,8 @@
     "crawl:ypplog": "tsx crawler/ypplog.cn.ts",
     "crawl:dhao2001": "tsx crawler/dhao2001.com.ts",
     "crawl:tailscale": "tsx crawler/tailscale.com.ts",
-    "crawl:kodekloud": "tsx crawler/kodekloud.com.ts"
+    "crawl:kodekloud": "tsx crawler/kodekloud.com.ts",
+    "crawl:massivegrid": "tsx crawler/massivegrid.com.ts"
   },
   "dependencies": {
     "next": "16.2.4",
